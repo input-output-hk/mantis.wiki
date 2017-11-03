@@ -1,6 +1,6 @@
 # This page documents the new API calls added for Daedalus integration
 
-## `personal_changePassphrase`
+## `daedalus_changePassphrase`
 
 Changes the passphrase used to unlock an account/wallet
 
@@ -16,7 +16,7 @@ _1._
 
 request:
 
-`curl --data '{"jsonrpc":"2.0","method":"personal_changePassphrase","params":["aa6826f00d01fe4085f0c3dd12778e206ce4e2ac","oldpassword","new5tr0ng3rPassw0rd"],"id":67}' -H "Content-Type: application/json" -X POST localhost:8546`
+`curl --data '{"jsonrpc":"2.0","method":"daedalus_changePassphrase","params":["aa6826f00d01fe4085f0c3dd12778e206ce4e2ac","oldpassword","new5tr0ng3rPassw0rd"],"id":67}' -H "Content-Type: application/json" -X POST localhost:8546`
 
 response:
 
@@ -26,14 +26,14 @@ _2._
 
 request: 
 
-`curl --data '{"jsonrpc":"2.0","method":"personal_changePassphrase","params":["aa6826f00d01fe4085f0c3dd12778e206ce4e2ac","badpassword","new5tr0ng3rPassw0rd"],"id":67}' -H "Content-Type: application/json" -X POST localhost:8546`
+`curl --data '{"jsonrpc":"2.0","method":"daedalus_changePassphrase","params":["aa6826f00d01fe4085f0c3dd12778e206ce4e2ac","badpassword","new5tr0ng3rPassw0rd"],"id":67}' -H "Content-Type: application/json" -X POST localhost:8546`
 
 response: 
 
 `{"jsonrpc": "2.0", "error": {"code": -32000, "message": "Could not decrypt key with given passphrase"}, "id": 67 }`
 
 
-## `personal_deleteWallet`
+## `daedalus_deleteWallet`
 
 Method deletes existing wallet from disk
 
@@ -55,7 +55,7 @@ Method deletes existing wallet from disk
 _1._
 request:
  
-`curl --data '{"method":"personal_deleteWallet","params":["55640f3362778e36016eeed13e6dcaaf0f7508dd"],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8546` 
+`curl --data '{"method":"daedalus_deleteWallet","params":["55640f3362778e36016eeed13e6dcaaf0f7508dd"],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8546` 
 
 returns:
 
@@ -64,7 +64,7 @@ returns:
 _2._
 request:
 
-`curl --data '{"method":"personal_deleteWallet","params":["55640f3362778e36016eeed13e6dcaaf0f7508dd"],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8546`
+`curl --data '{"method":"daedalus_deleteWallet","params":["55640f3362778e36016eeed13e6dcaaf0f7508dd"],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8546`
 
 returns:
 
