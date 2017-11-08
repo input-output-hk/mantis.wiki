@@ -70,6 +70,13 @@ returns:
 
 `{"jsonrpc":"2.0","error":{"code":-32000,"message":"No key found for the given address"},"id":1}`
 
+## `daedalus_getAccountTransactions`
 
+Returns account transactions (both sent and received) from a range of blocks. The response also includes pending transactions.
 
+#### parameters
+`params: [address, from_block_num, to_block_num]`
 
+#### returns
+an object containing two lists of transactions:
+{"sent": [tx], "received": [tx]}
