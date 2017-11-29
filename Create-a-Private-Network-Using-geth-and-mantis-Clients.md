@@ -126,9 +126,14 @@ Add file with custom mantis configuration `private-genesis.json` :
 Update mantis configuration ...
 
 set `bootstrap-nodes` to geth node address
+
 set `coinbase` to some address
+
 set `custom-genesis-file`  to point to `private-genesis.json` 
+
 set `do-fast-sync = false`
+
+set `blockchain.dao = null`
 
 You can get geth node address by adding `console` 
 And running geth with
