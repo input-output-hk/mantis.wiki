@@ -28,4 +28,6 @@ set `custom-genesis-file`  to point to `private-genesis.json`
 
 set `do-fast-sync = false`
 
+set `mantis.blockchain.dao = null`
+
 For your network to produce new blocks, you'll also need to enable miner: `mining.mining-enabled = true` (note it can take some time to generate DAG on first run).
