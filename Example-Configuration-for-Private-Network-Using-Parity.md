@@ -40,8 +40,7 @@ mantis {
     difficulty-bomb-pause-block-number = "1915000"
     difficulty-bomb-continue-block-number = "3415000"
 
-    dao-fork-block-number = "9999999999"
-    dao-fork-block-hash = "f376243aeff1f256d970714c3de9fd78fa4e63cf63e32a51fe1169e375d98145"
+    dao = null
 
     chain-id = "33"
 
