@@ -31,3 +31,11 @@ set `do-fast-sync = false`
 set `blockchain.dao = null`
 
 For your network to produce new blocks, you'll also need to enable miner: `mining.mining-enabled = true` (note it can take some time to generate DAG on first run).
+
+If one of mantis clients in private network should perform fast-sync (e.g for testing purpose):
+
+1. Option `sync.do-fast-sync` should be set to `true`  
+
+1. Option `sync.target-block-offset` should be set to be less than the best block number currently existing in
+private network. (e.g if current best block number = 500, then sync.target-block-offset < 500)
+This ensures that target-block during fast-sync > 0
