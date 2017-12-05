@@ -49,6 +49,14 @@ mantis {
   }
 }
 ```
+If one of mantis clients in private network should perform fast-sync (e.g for testing purpose):
+
+1. Option `sync.do-fast-sync` should be set to `true`  
+
+1. Option `sync.target-block-offset` should be set to be less than the best block number currently existing in
+private network. (e.g if current best block number = 500, then sync.target-block-offset < 500)
+This ensures that target-block during fast-sync > 0
+
 Example genesis configuration for mantis is (`prv.json`)
 ```
 {
