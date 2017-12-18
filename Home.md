@@ -23,7 +23,7 @@ To download the latest release visit [releases](https://github.com/input-output-
 
 ### Feedback 
 
-Feedback gratefully received through the Ethereum Classic Slack (#mantis_client_bugs). 
+Feedback gratefully received through the [Ethereum Classic Forum](http://forum.ethereumclassic.org/) . 
 
 ### Known Issues
 
