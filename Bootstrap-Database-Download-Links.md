@@ -5,69 +5,32 @@ Even `Fast Sync` - the process of downloading a state trie snapshot from the pee
 
 In order to shorten the time needed to get a mantis client up to date with the most recent block in the network we provide a bootstrap zip file containing a mantis database pre loaded with a recent version of the chain. 
 
-Download the [mantis-cli-beta1-bootstrap-db](https://s3.eu-central-1.amazonaws.com/iohk.etc-client.snapshots/mantis-cli-beta1-bootstrap-db.zip) classic bootstrap database and generate a checksum for this file using 
+Download the [mantis-boot-classic-latest.zip](https://s3-eu-west-1.amazonaws.com/iohk.mantis.bootstrap/mantis-boot-classic-latest.zip) classic bootstrap database and generate a checksum for this file using 
 
-`md5sum mantis-cli-beta1-bootstrap-db.zip`
+`md5sum mantis-boot-classic-latest.zip`
 
 OR on Windows
 
-`CertUtil -hashfile mantis-cli-beta1-bootstrap-db.zip MD5` 
+`CertUtil -hashfile mantis-boot-classic-latest.zip MD5` 
 
 OR on MacOS
 
-`md5 mantis-cli-beta1-bootstrap-db.zip`
+`md5 mantis-boot-classic-latest.zip`
 
 The result should read 
 
-`3a7bceeb1816de2e481d6a280c73e4e1 mantis-cli-beta1-bootstrap-db.zip`
+`7e210991f10f9ddebd5d9fe42e98c59e  mantis-boot-classic-latest.zip`
 
-On Linux unzip this to the datadir folder. Assuming the default `$HOME/.mantis` ...
+On Linux unzip this to the datadir folder. Assuming the default `$HOME/.mantis/leveldb`, first REMOVE all the existing files in the 'leveldb' folder, then ... 
 ```
-cd ~/.mantis
-unzip ~/mantis-cli-beta1-bootstrap-db.zip
+cd ~/.mantis/leveldb
+unzip ~/mantis-boot-classic-latest.zip
 ```
 
-On MacOS use `tar xzvf mantis-cli-beta1-bootstrap-db.zip`
+On MacOS use `tar xzvf mantis-boot-classic-latest.zip`
 
 On Windows extract the files by right clicking on the zip file and using `Extract All...`
 
-This should create a folder `~/.mantis/leveldb` containing the database snapshot files.
+This should database snapshot create files in the folder `~/.mantis/leveldb`.
 
 Start the client (using `bin/mantis` or `bin\mantis.bat` on Windows) and the client will begin to process transactions and blocks at the point the database snapshot was taken reducing the time needed to sync to the most recent block to an hour rather than eight hours ... 
-
-### Morden Bootstrap
-
-Download the [mantis-cli-beta1-bootstrap-morden-db](https://s3.eu-central-1.amazonaws.com/iohk.etc-client.snapshots/mantis-cli-beta1-bootstrap-morden-db.zip) and generate a checksum for this file using 
-
-`md5sum mantis-cli-beta1-bootstrap-morden-db.zip`
-
-OR on Windows
-
-`CertUtil -hashfile mantis-cli-beta1-bootstrap-morden-db.zip MD5` 
-
-OR on MacOS
-
-`md5 -hashfile mantis-cli-beta1-bootstrap-morden-db.zip` 
-
-
-The result should read 
-
-```
-d90949754c0990b1ce72aab2decf0bea  mantis-cli-beta1-bootstrap-morden-db.zip
-```
-
-On Linux unzip this to the datadir folder. Assuming the default `$HOME/.mantis` ...
-```
-cd ~/.mantis
-unzip ~/mantis-cli-beta1-bootstrap-morden-db.zip
-```
-On MacOS use `tar xzvf mantis-cli-beta1-bootstrap-morden-db.zip`
-
-On Windows extract the files by right clicking on the zip file and using `Extract All...`
-
-This should create a folder `~/.mantis/leveldb` containing the database snapshot files.
-
-Un comment the reference to `morden.conf` in the `mantis.conf` configuration in order to enable morden settings.
-
-Start the client (using `bin/mantis` or `bin\mantis.bat` on Windows) and the client will begin to process transactions and blocks at the point the database snapshot was taken reducing the time needed to sync to the most recent block to minutes rather than hours ... 
-
