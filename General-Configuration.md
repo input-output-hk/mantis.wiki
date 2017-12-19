@@ -101,3 +101,11 @@ with
 
 `mode = "archive"`
 
+#### CPU Mining 
+By default CPU mining (useful for private networks) is turned off. To turn it on replace 
+
+`# mining-enabled = false`
+
+with 
+
+`mining-enabled = true`
