@@ -2,7 +2,7 @@ Mantis is the Ethereum Classic client built in Scala by [IOHK's Team Grothendiec
 
 For more information on Ethereum Classic see the [Ethereum Classic website](https://ethereumclassic.github.io/)
 
-This wiki contains a collection of `How To's` and a record of the test runs that have been done over the recent  Beta testing period.  
+This wiki contains a collection of `How To's` 
 
 - [How to install mantis on Linux and MacOS](Install-Client-on-Linux-Optionally-Using-Bootstrap-Chain-Database)
 - [How to install mantis on Windows 10](Install-Mantis-on-Windows-10-Optionally-Using-Bootstrap-Database)
