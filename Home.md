@@ -6,7 +6,7 @@ This wiki contains a collection of `How To's`
 
 - [How to install mantis on Linux and MacOS](Install-Client-on-Linux-Optionally-Using-Bootstrap-Chain-Database)
 - [How to install mantis on Windows 10](Install-Mantis-on-Windows-10-Optionally-Using-Bootstrap-Database)
-- [How to use the bootstrap database for Ethereum Classic and Morden](Bootstrap-Database-Download-Links)
+- [How to use the bootstrap database for Ethereum Classic](Bootstrap-Database-Download-Links)
 - [How to set up a standalone private network using Mantis](Example-Configuration-for-Standalone-Private-Network)
 - [How to set up a private network using Mantis and Parity clients](Example-Configuration-for-Private-Network-Using-Parity)
 - [How to set up a private network using Mantis and Geth clients](Create-a-Private-Network-Using-geth-and-mantis-Clients)
