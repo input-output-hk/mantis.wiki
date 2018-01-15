@@ -11,15 +11,15 @@ Download the [mantis-boot-classic-latest.zip](https://s3-eu-west-1.amazonaws.com
 
 OR on Windows
 
-`CertUtil -hashfile mantis-boot-classic-latest.zip MD5` 
+`CertUtil -hashfile mantis-boot-classic-latest.zip SHA512` 
 
 OR on MacOS
 
-`md5 mantis-boot-classic-latest.zip`
+`shasum -a 512 mantis-boot-classic-latest.zip`
 
 The result should read 
 
-`7e210991f10f9ddebd5d9fe42e98c59e  mantis-boot-classic-latest.zip`
+`74fc18bb36aaaa9e992fd8c20c5f43b92c4cc096b33b806ba9934117132e21c61c3cb5c5785a4ba2985f174beebd01f0704319fdb4cfbe30e73414e05c19099e  mantis-boot-classic-latest.zip`
 
 On Linux unzip this to the datadir folder. Assuming the default `$HOME/.mantis/leveldb`, first REMOVE all the existing files in the 'leveldb' folder, then ... 
 ```
