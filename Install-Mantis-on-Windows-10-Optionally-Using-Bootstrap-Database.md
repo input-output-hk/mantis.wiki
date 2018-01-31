@@ -34,11 +34,11 @@ This file is available for download at
 
 When the file is fully downloaded run the following command 
 
-```CertUtil -hashfile mantis-boot-classic-latest.zip MD5```
+```CertUtil -hashfile mantis-boot-classic-latest.zip SHA512```
 
 This should result in a line identical to the following ...
 
-```7e210991f10f9ddebd5d9fe42e98c59e  mantis-boot-classic-latest.zip```
+```74fc18bb36aaaa9e992fd8c20c5f43b92c4cc096b33b806ba9934117132e21c61c3cb5c5785a4ba2985f174beebd01f0704319fdb4cfbe30e73414e05c19099e  mantis-boot-classic-latest.zip```
 
 Compare the results of the line on your terminal to the above line, the checksum should be identical.
 
