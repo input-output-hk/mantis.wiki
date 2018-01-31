@@ -38,13 +38,13 @@ Or from a command line use ...
 
 When the file is fully downloaded (on linux) run the following command 
 
-```md5sum mantis-boot-classic-latest.zip```
+```sha512sum mantis-boot-classic-latest.zip```
 
-On MacOS ```md5 mantis-boot-classic-latest.zip```
+On MacOS ```shasum -a 512 mantis-boot-classic-latest.zip```
 
 This should result in a line identical to the following ...
 
-```7e210991f10f9ddebd5d9fe42e98c59e  mantis-boot-classic-latest.zip```
+```74fc18bb36aaaa9e992fd8c20c5f43b92c4cc096b33b806ba9934117132e21c61c3cb5c5785a4ba2985f174beebd01f0704319fdb4cfbe30e73414e05c19099e  mantis-boot-classic-latest.zip```
 
 Compare the results of the line on your terminal to the above line, the checksum should be identical.
 
