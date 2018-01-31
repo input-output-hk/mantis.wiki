@@ -7,7 +7,7 @@ In order to shorten the time needed to get a mantis client up to date with the m
 
 Download the [mantis-boot-classic-latest.zip](https://s3-eu-west-1.amazonaws.com/iohk.mantis.bootstrap/mantis-boot-classic-latest.zip) classic bootstrap database and generate a checksum for this file using 
 
-`md5sum mantis-boot-classic-latest.zip`
+`sha512sum mantis-boot-classic-latest.zip`
 
 OR on Windows
 
