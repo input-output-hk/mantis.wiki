@@ -91,3 +91,8 @@ The default datadir is `~/.mantis`. To change this edit the `storage.conf` file 
 Un-comment the `datadir` configuration and replace the value with the preferred value.
 
 ```datadir = ${user.home}"/.mantis" ```
+
+## Changing settings of `DaedalusMantis` on macOs
+
+When installed with Daedalus Wallet, all configuration files are placed into `DaedalusMantis` app : 
+`/Applications/DaedalusMantis.app/Contents/Resources/app/mantis.app/Contents/Java/conf`
