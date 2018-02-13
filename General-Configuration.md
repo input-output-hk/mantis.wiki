@@ -2,11 +2,19 @@ The mantis client is highly flexible and it's behavior at runtime can be control
 
 All mantis configuration files live in the `conf` folder under the application root folder for the command line build.
 
-For the Daedalus integration, the configuration files will live in 
+For the Daedalus integration, the configuration files on Windows will live in :
 
 ```
 C:\Program Files\Daedalus Mantis\resources\app\mantis\app\conf
 ```
+
+and on MacOS :
+
+```
+/Applications/DaedalusMantis.app/Contents/Resources/app/mantis.app/Contents/Java/conf
+```
+
+
 
 ```
 application.ini
