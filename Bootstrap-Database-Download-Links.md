@@ -19,7 +19,7 @@ OR on MacOS
 
 The result should read 
 
-`46464bf96c27edcdbec5548682b7f2637c930b483f5eeb14393b33c0fe7d22db10ec0a19e5b02a57cbb8804a7dd74e0afd1ad6bd801fd2f2fefb6dad2abfc83e  mantis-boot-classic-latest.zip`
+`41168a110c31302fc1f78ca989ab1e6c8d1032aa6202326910f88c54118ca7827d3b59542b4ecf4d6d3709fef380dcc2617540e91fe3269a7f51efa91127f460 mantis-boot-classic-latest.zip`
 
 On Linux unzip this to the datadir folder. Assuming the default `$HOME/.mantis/leveldb`, first REMOVE all the existing files in the 'leveldb' folder, then ... 
 ```
