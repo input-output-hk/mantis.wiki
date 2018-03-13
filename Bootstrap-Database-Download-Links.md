@@ -18,8 +18,7 @@ OR on MacOS
 `shasum -a 512 mantis-boot-classic-latest.zip`
 
 The result should read 
-
-`a10f8735c23ff422d092879b2b6c874b79e41bf926adc45efe886b84269f3a72d59cc2e3668e809f3384cee5793b9684510ca15bb4daab4358d3d6f8e68ba347 mantis-boot-classic-latest.zip`
+`42c21d8a0071c9068961c01806c0c550bf1362c151b0cf37ed68b8704646158d79afeaa2718c582d9c8b49c0a1373680ce9c7b3e0d96cc444d7944d607ac061b mantis-boot-classic-latest.zip`
 
 On Linux unzip this to the datadir folder. Assuming the default `$HOME/.mantis/leveldb`, first REMOVE all the existing files in the 'leveldb' folder, then ... 
 ```
