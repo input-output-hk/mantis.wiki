@@ -25,3 +25,36 @@ In the following we briefly mention non-goals, goals and obstacles, and further 
 * Existing technical debt.
 * Enormous test suite (!)
 * Unfamiliarity with the codebase.
+
+
+
+# Initial progress
+
+## Demo0
+
+We did an initial feasibility analysis and implementation (code-named `demo0` internally), in order to understand what it would take in the first approximation. At this stage, there was no pre-existing concept of Consensus, so we had to introduce it by following Einstein's mantra: "Make it as simple as possible but no simpler". This is evident by just looking at the API surface of Consensus back then:
+
+```scala
+trait Consensus {
+  def startProtocol(node: Node): Unit
+  def blockHeaderValidator: BlockHeaderValidator
+}
+```
+
+Only the most vital ingredients are there: abstracting over the initialization sequence, so that we could quickly implement a dummy alternative protocol, and abstracting over the validation of a block header. 
+
+The latter signifies a very crucial property of any Consensus implementation: it is responsible for some kind of block validation, before a block can be accepted in the chain. We also took notice of an existing abstraction:
+
+```scala
+trait Validators {
+  val blockValidator: BlockValidator
+  val blockHeaderValidator: BlockHeaderValidator
+  val ommersValidator: OmmersValidator
+  val signedTransactionValidator: SignedTransactionValidator
+}
+```
+
+where a `BlockHeaderValidator` normally resides. The following figure gives an idea of those changes:
+
+![](img/pluggable-consensus-commit-1.png)
+
