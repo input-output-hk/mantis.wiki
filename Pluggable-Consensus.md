@@ -1,5 +1,6 @@
-# Introduction
 **Heavily work in progress**
+
+# Introduction
 
 This document is about the design and implementation of Pluggable Consensus in Mantis. Mantis, as a standards-compliant Ethereum implementation, has implemented so far Ethash as its only consensus protocol. The new design that the document describes opens up the possibility of implementing other consensus protocols and even provides the first alternative, based on the well known Raft protocol. 
 
