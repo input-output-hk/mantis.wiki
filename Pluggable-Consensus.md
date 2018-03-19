@@ -58,3 +58,20 @@ where a `BlockHeaderValidator` normally resides. The following figure gives an i
 
 ![](img/pluggable-consensus-commit-1.png)
 
+## Demo1
+
+The next implementation (code-named `demo1` internally) fully integrated an alternative consensus protocol, namely Raft. Our approach was again economical but at the same time, as far as feature completeness is concerned, close to real-world. In the end, we demonstrated a three-node private testnet progressing by using Raft as the "regulator" of block acceptance into the blockchain. 
+
+There was no Consensus API introduction during this round. That was intentional, as our goal was to have a running system with an alternative, real-world, consensus protocol implementation. 
+
+# Current Design
+
+## View from 3Km (or 10K feet)
+There are a few basic principles we followed regarding the current design.
+
+1. Keep the existing cake pattern, which is responsible for the initialization of the several Mantis components and their configuration.
+2. Move validation under `Consensus`. In particular we did not investigate whether to keep some form of validation outside `Consensus`. This was partly because the `Validators` API shown above was mainly used in testing (so there was no particular reason to spend more cycles thinking about its potential uses in the pre-existing architecture) and partly because validation does make sense in the context of `Consensus`. Also, simplicity of a first approximation comes to mind.
+3. Elevate `Consensus` to a major business-level entity and have `Ledger` depend on it.
+4. Clearly decouple block generation from any other component and now make it solely belong to `Consensus`.
+5. Decouple facilities related to block preparation and generation from `Ledger`, and promote them to standalone components. This is how `BlockPreparator` emerged, used by a `BlockGenerator` and, as a consequence, `Consensus`.
+4. Avoid introducing dependency cycles. Code paths inside `Consensus` lead to code paths inside `Ledger`. Fortunately, those code paths could be diverted outside `Ledger`. This is actually related to the previous point, and one more reason to introduce the `BlockPreparator`.
