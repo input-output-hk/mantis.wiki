@@ -183,7 +183,13 @@ Block generation, pre-existing as a standalone facility but only in the context 
 `io.iohk.ethereum.ledger.Ledger` now fundamentally depends on `Consensus` for a lot of its functionality. As an example, the implementation of `importBlock` properly delegates to `Consensus` for the relevant block validation "_before execution_", leading to a validation-free `Ledger`.  
 
 ### `BlockPreparator`
-Continuing the effort to separate concerns between `Consensus` and `Ledger`, and tackling some pre-existing technical debt, we extracted a substantial chunk of `Ledger`-provided behavior into `io.iohk.ethereum.ledger.BlockPreparator`. It is a helper class to which we now just delegate in several places inside `Ledger`, in order to avoid a more massive refactoring.
+Continuing the effort to separate concerns between `Consensus` and `Ledger`, and tackling some pre-existing technical debt, we extracted a substantial chunk of `Ledger`-provided behavior into `io.iohk.ethereum.ledger.BlockPreparator`. It is a helper class to which we now just delegate in several places inside `Ledger`, in order to avoid a more massive refactoring. It is also used by the default implementation `BlockGenerator`. Currently, `BlockPreparator` is a class but a future refinement can lead to a proper interface. The existing approach is a minimal first approximation that:
+
+ * avoids a dependency cycle between `Ledger` and `Consensus`, and
+ * provides behavioral decoupling,
+
+without inflicting extra refactoring burden. 
+
 
 
 ## Testing
