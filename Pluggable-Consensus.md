@@ -183,7 +183,7 @@ Block generation, pre-existing as a standalone facility but only in the context 
 `io.iohk.ethereum.ledger.Ledger` now fundamentally depends on `Consensus` for a lot of its functionality. As an example, the implementation of `importBlock` properly delegates to `Consensus` for the relevant block validation "_before execution_", leading to a validation-free `Ledger`.  
 
 ### `BlockPreparator`
-Continuing the effort to separate concerns between `Consensus` and `Ledger`, and tackling some pre-existing technical debt, we extracted a substantial chunk of `Ledger`-provided behavior into `io.iohk.ethereum.ledger.BlockPreparator`. It is a helper class to which we now just delegate in several places inside `Ledger`, in order to avoid a more massive refactoring. It is also used by the default implementation `BlockGenerator`. Currently, `BlockPreparator` is a class but a future refinement can lead to a proper interface. The existing approach is a minimal first approximation that:
+Continuing the effort to separate concerns between `Consensus` and `Ledger`, and tackling some pre-existing technical debt, we extracted a substantial chunk of `Ledger`-provided behavior into `io.iohk.ethereum.ledger.BlockPreparator`. It is a helper class to which we now just delegate in several places inside `Ledger`, in order to avoid a more massive refactoring. It is also used by the default implementation `BlockGenerator`. Currently, `BlockPreparator` is a class but future refactoring can lead to a proper interface. The existing approach is a minimal first approximation that:
 
  * avoids a dependency cycle between `Ledger` and `Consensus`, and
  * provides behavioral decoupling,
@@ -193,6 +193,8 @@ without inflicting extra refactoring burden.
 
 
 ## Testing
+Mantis comes with substantial number of unit tests: currently more than a thousand. A huge amount of time was spent in order to have the tests a) *compile* and b) *run successfully*, under the re-design of several parts and the introduction of others.
 
-### `TestConsensus`
-### `TestBlockGenerator`
+For the most part, we could adapt the setup of test suites to the new APIs and in the process we had to introduce new, tests-specific APIs. For example, `Consensus` is accompanied by its testing counterpart, a `TestConsensus` interface, which provides ways to override specific behavioral parts either used inside or provided by `Consensus`. Whenever we need to instantiate an adhoc version of the latter in a test suite, we specifically designate the `Consensus` type to be that of `TestConsensus`. In order for this scheme to work, we expect that all implementations of `Consensus` also implement its testing counterpart.
+
+Similar reasons lead to the introduction of `TestBlockGenerator`.
