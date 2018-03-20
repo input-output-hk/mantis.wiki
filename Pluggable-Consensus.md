@@ -97,7 +97,7 @@ There are a few basic principles we followed regarding the current design.
 The consensus-related contributions reside under package `io.iohk.ethereum.consensus`. We currently have two consensus implementations:
 
 1. Ethash, under package `io.iohk.ethereum.consensus.ethash`.
-2. Raft, based on the [atomix io](https://atomix.io) libraries, under package `io.iohk.ethereum.consensus.atomixraft`.
+2. Raft, based on the [atomix](https://atomix.io) libraries, under package `io.iohk.ethereum.consensus.atomixraft`.
 
 Each protocol implementation is enumerated in `io.iohk.ethereum.consensus.Protocol` and the actual implementation is a class implementing `io.iohk.ethereum.consensus.Consensus`.
 
@@ -121,10 +121,53 @@ trait EthashValidators extends Validators {
 }
 ```
 
+### Configuration
+
+We have introduced the `mantis.consensus` key in `application.conf` for generic, consensus-related configuration. This is mainly populated with members of `mantis.mining` that had a more general applicability to other consensus implementations as well. The Ethash-specific configuration is now under `mantis.ethash` (effectively renaming `mantis.mining` to it) and the Raft-specific configuration is now under `mantis.atomix-raft`.
+
+### Initialization
+
+Now that Ethash is out of the way as the sole implementation inside Mantis, the instantiation of pluggable `Consensus` is done based on configuration. The value of the configuration key `mantis.consensus.protocol` indicates which `Consensus` we want Mantis to run under. Currently, there are two possible values:
+
+  1. `ethash` and
+  2. `atomix-raft`.
+
+The logic to instantiate the protocol implementation is in the companion object of `io.iohk.ethereum.consensus.ConsensusConfig` and, adhering to the cake pattern, we also provide a `io.iohk.ethereum.consensus.ConsensusConfigBuilder`.
+
+In order to provide a default implementation of a `io.iohk.ethereum.nodebuilder.Node`, class `io.iohk.ethereum.nodebuilder.StdNode` instantiates a Mantis node, also gathering the initialization sequence in an appropriately named `start()` method:
+
+```scala
+def start(): Unit = {
+  loadGenesisData()
+  startPeerManager()
+  startServer()
+  startDiscoveryListener()
+  startSyncController()
+  startConsensus()
+  startDiscoveryManager()
+  startJsonRpcServer()
+}
+```
+
+This, in effect, leads to a very thin main `Mantis` class:
+
+```scala
+package io.iohk.ethereum
+
+import io.iohk.ethereum.nodebuilder.StdNode
+
+object Mantis {
+  def main(args: Array[String]): Unit = {
+    val node = new StdNode
+    node.start()
+  }
+}
+```
+
+
 ### `ConsensusConfig`
 ### `Consensus`
 
-Now that Ethash is out of the way as the sole implementation inside Mantis, the instantiation of pluggable `Consensus` is done based on configuration. There is a new key in 
 
 #### `TestConsensus`
 
