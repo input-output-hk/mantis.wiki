@@ -92,6 +92,35 @@ There are a few basic principles we followed regarding the current design.
 
 ## Details
 
+### Organization
+
+The consensus-related contributions reside under package `io.iohk.ethereum.consensus`. We currently have two consensus implementations:
+
+1. Ethash, under package `io.iohk.ethereum.consensus.ethash`.
+2. Raft, based on the [atomix io](https://atomix.io) libraries, under package `io.iohk.ethereum.consensus.atomixraft`.
+
+Each protocol implementation is enumerated in `io.iohk.ethereum.consensus.Protocol` and the actual implementation is a class implementing `io.iohk.ethereum.consensus.Consensus`.
+
+There are two special sub-packages of `io.iohk.ethereum.consensus`:
+
+1. `blocks` models the block generation process. Its main API is in the `BlockGenerator` interface.
+2. `validators` models the block validation that a consensus protocol implements. Its main API is in the `Validators` interface, which provides a set of more specific validators:
+    * `BlockValidator`
+    * `BlockHeaderValidator`
+    * `SignedTransactionValidator`
+
+A particular consensus implementation is expected to provide their own `block`-related or `validators`-related functionality in respective sub-packages. For example, in Ethash we extend the `Validators` interface in order to also provide an `OmmersValidator`:
+
+```scala
+package io.iohk.ethereum.consensus.ethash.validators
+
+import io.iohk.ethereum.consensus.validators.Validators
+
+trait EthashValidators extends Validators {
+  def ommersValidator: OmmersValidator
+}
+```
+
 ### `ConsensusConfig`
 ### `Consensus`
 
