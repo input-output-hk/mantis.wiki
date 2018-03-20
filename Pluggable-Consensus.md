@@ -164,13 +164,17 @@ object Mantis {
 
 ## APIs
 ### `Consensus`
-The fundamental API is provided by `io.iohk.ethereum.consensus.Consensus`. Apart from the initialization and shutdown sequence, block preparation, generation and validation are its main concerns, all delegated to respective services. For consensus protocols that adhere to the idea of _mining_, we expect that they provide and manage the life cycle of _miners_ and related entities.
+The fundamental API is provided by `io.iohk.ethereum.consensus.Consensus`. Apart from the initialization and shutdown sequence, its main concerns are block preparation, generation and validation, and they are all delegated to respective services. For consensus protocols that adhere to the idea of _mining_, we expect that they provide and manage the life cycle of _miners_ and related entities in a way that is transparent to the rest of Mantis.
 
 Although mining is a characteristic of Proof of Work, for reasons of loose analogy and laziness we have kept the same terminology for Raft, but of course the intention is to interpret it more freely. Mining per se does not exist in traditional distributed systems consensus protocols.
 
-We can think of the whole process of moving the blockchain forward as that of an "assembly line" of transaction generation and collection, block generation and validation, and subsequent acceptance of the next block in the blockchain. Providing a full separation of responsibilities based on the aforementioned principle was out of the scope of the current effort. Yet, the introduction of `Consensus` in its current form and the architectural changes in Mantis that came as a consequence, is an initial step in separating concerns. 
+We can think of the whole process of moving the blockchain forward as that of an "assembly line" of transaction generation and collection, block generation and validation, and subsequent acceptance of the next block in the blockchain. Providing a full separation of responsibilities based on the aforementioned principle was out of the scope of the current effort. Yet, the introduction of `Consensus` in its current form and the architectural changes in Mantis that came as a consequence, is an initial step in separating concerns.
+
+Our process in designing the current form of `Consensus` has been use-case driven, serving a two-fold purpose: a) we needed to accommodate a specific, non-trivial, non-PoW consensus protocol and b) by making part of the Mantis design more open to related future contributions. 
 
 ### `Validators`
+The idea of validators pre-existed and, as a standalone interface, it was mainly used under the test suites. Since validation is a primary concern of any consensus protocol, we adapted `io.iohk.ethereum.consensus.validators.Validators` to be provided by `Consensus`. Refining the validation use-cases and API was out of scope of this effort, since just adapting the whole code-base to the new scheme of consensus-provided validation was already a non-negligible effort.    
+
 ### `BlockGenerator`
 ### `BlockPreparator`
 ### `Ledger`
