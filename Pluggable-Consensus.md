@@ -2,7 +2,7 @@
 
 # Introduction
 
-This document is about the design and implementation of Pluggable Consensus in Mantis. Mantis, as a standards-compliant Ethereum implementation, has implemented so far Ethash as its only consensus protocol. The new design that the document describes opens up the possibility of implementing other consensus protocols and even provides the first alternative, based on the well known Raft protocol. 
+This document is about the design and implementation of Pluggable Consensus in Mantis. Mantis, as a standards-compliant Ethereum solution, has implemented so far Ethash as its only consensus protocol. The new design that the document describes opens up the possibility of implementing other consensus protocols and even provides the first alternative, based on the well known Raft protocol. 
 
 Consensus is at the heart of a a blockchain technology, such as Bitcoin, Ethereum, Cardano. Bitcoin and Ethereum are based on Proof of Work (PoW), while Cardano uses Proof of Stake (PoS). Consensus protocols such as Paxos, BFT Paxos, and Raft among others, have been at the heart of traditional distributed systems. Lately there has been a lot of research regarding the possibility of using a wide spectrum of consensus protocols from a particular blockchain technology. These efforts are commonly characterized as "Pluggable Consensus", emphasizing the possibility of using consensus protocols as pluggable components or as interchangeable services. 
 
@@ -10,7 +10,7 @@ Consensus is at the heart of a a blockchain technology, such as Bitcoin, Ethereu
 
 Mantis is a mature Ethereum implementation. The possibility of pluggable consensus was not baked-in from its conception or considered so far. Naturally, any attempt would face inherent difficulties in trying to reconcile its tight architecture with the desire to extensibility.
 
-In the following we briefly mention non-goals, goals and obstacles, and further discuss them.
+In the following we briefly mention *non-goals*, *goals* and *obstacles*, and further discuss them in the rest of the document.
 
 ## Non goals
 * Re-architect the whole of Mantis.
@@ -20,13 +20,13 @@ In the following we briefly mention non-goals, goals and obstacles, and further 
 
 ## Goals
 * Move progressively from _feasibility analysis_, to _proof of concept_, to a more _complete design_.
-* Embrace the existing design as long as it is not an obstacle to evolution.
+* Embrace the existing Mantis architecture as long as it is not an obstacle to evolution.
 
 ## Obstacles
 * Existing technical debt.
-* Enormous test suite (!)
+* Huge test suite (!)
 * Unfamiliarity with the codebase.
-* Work in parallel with other developments, leading to merge conflicts  and re-refactoring.
+* Working in parallel with other developments, leading to merge conflicts  and re-refactoring.
 
 
 
@@ -34,7 +34,11 @@ In the following we briefly mention non-goals, goals and obstacles, and further 
 
 ## Demo0
 
-We did an initial feasibility analysis and implementation (code-named `demo0` internally), in order to understand what it would take in the first approximation. At this stage, there was no pre-existing concept of *consensus*, so we had to introduce it by following Einstein's mantra: "Make it as simple as possible but no simpler". This is evident by just looking at the API surface of Consensus back then:
+We did an initial feasibility analysis and implementation (code-named `demo0` internally), in order to understand what it would take in the first approximation. At this stage, there was no pre-existing concept of *consensus*, so we had to introduce it by following Einstein's mantra:
+
+> Make it as simple as possible but no simpler.
+
+This is evident by just looking at the API surface of `Consensus` back then:
 
 ```scala
 trait Consensus {
@@ -45,7 +49,7 @@ trait Consensus {
 
 Only the most vital ingredients are there: abstracting over the initialization sequence, so that we could quickly implement a dummy alternative protocol, and abstracting over the validation of a block header. 
 
-The latter signifies a very crucial property of any Consensus implementation: it is responsible for some kind of block validation, before a block can be accepted in the chain. We also took notice of an existing abstraction:
+The latter signifies a very crucial property of any `Consensus` implementation: it is responsible for some kind of block validation, before a block can be accepted in the chain. We also took notice of an existing abstraction:
 
 ```scala
 trait Validators {
@@ -62,9 +66,9 @@ where a `BlockHeaderValidator` normally resides. The following figure gives an i
 
 ## Demo1
 
-The next implementation (code-named `demo1` internally) fully integrated an alternative consensus protocol, namely Raft. Our approach was again economical but at the same time, as far as feature completeness is concerned, close to real-world. In the end, we demonstrated a three-node private testnet progressing by using Raft as the "regulator" of block acceptance into the blockchain. 
+The subsequent effort (code-named `demo1` internally) fully integrated an alternative consensus protocol, namely Raft. Our approach was again economical but at the same time, as far as feature completeness is concerned, close to real-world. In the end, we demonstrated a three-node private testnet progressing by using Raft as the "regulator" of block acceptance into the blockchain. 
 
-There was no additional Consensus API introduction during this round. That was intentional, as our goal was to have a running system with an alternative, real-world, consensus protocol implementation. 
+There was no additional `Consensus` API introduction during this round. That was intentional, as our goal was to have a running system with an alternative, real-world, consensus protocol implementation. 
 
 # Current Design
 
@@ -83,9 +87,9 @@ There are a few basic principles we followed regarding the current design.
 
 * Avoid introducing dependency cycles. Code paths inside `Consensus` would lead to code paths inside `Ledger`, which under the aforementioned decision to have `Ledger` depend on `Consensus` would create a cycle. We diverted those code paths outside `Ledger`. This is actually related to the previous point, and one more reason to introduce the `BlockPreparator`.
 
-* Look forward to a more modularized Mantis code-base. The above avoidance of dependency cycles is highly relevant.
+* Envision a more modularized Mantis code-base. The above avoidance of dependency cycles is highly relevant.
 
-* Provide facilities that embrace the full set of the current Mantis test suites. In particular, several key interfaces are specialized, so as to provide API that the tests require. This is done in a disciplined way, balancing among the following:
+* Provide facilities that embrace the full set of the current Mantis test suites. In particular, several key interfaces are specialized, so as to provide API that the tests require. This is done in a disciplined way, trying to keep a balance among the following:
   * Making the tests work.
   * Have the tests embrace the new design, wherever this is possible.
   * Still keep a reasonable API that does not look ad-hoc.
@@ -168,7 +172,7 @@ The fundamental API is provided by `io.iohk.ethereum.consensus.Consensus`. Apart
 
 Although mining is a characteristic of Proof of Work, for reasons of loose analogy and laziness we have kept the same terminology for Raft, but of course the intention is to interpret it more freely. Mining per se does not exist in traditional distributed systems consensus protocols.
 
-We can think of the whole process of moving the blockchain forward as that of an "assembly line" of transaction generation and collection, block generation and validation, and subsequent acceptance of the next block in the blockchain. Providing a full separation of responsibilities based on the aforementioned principle was out of the scope of the current effort. Yet, the introduction of `Consensus` in its current form and the architectural changes in Mantis that came as a consequence, is an initial step in separating concerns.
+We can think of the whole process of moving the blockchain forward as that of an "assembly line" of transaction generation and collection, block generation and validation, and subsequent acceptance of the next block in the blockchain. Providing a full separation of responsibilities based on the aforementioned principle was out of the scope of the current effort. Yet, the introduction of `Consensus` in its current form and the architectural changes in Mantis that came as a consequence, are an initial step in separating concerns.
 
 Our process in designing the current form of `Consensus` has been use-case driven, serving a two-fold purpose: a) we needed to accommodate a specific, non-trivial, non-PoW consensus protocol and b) by making part of the Mantis design more open to related future contributions. 
 
