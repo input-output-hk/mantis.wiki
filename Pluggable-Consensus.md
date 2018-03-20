@@ -176,8 +176,15 @@ Our process in designing the current form of `Consensus` has been use-case drive
 The idea of validators pre-existed and, as a standalone interface, it was mainly used under the test suites. Since validation is a primary concern of any consensus protocol, we adapted `io.iohk.ethereum.consensus.validators.Validators` to be provided by `Consensus`. Refining the validation use-cases and API was out of scope of this effort, since just adapting the whole code-base to the new scheme of consensus-provided validation was already a non-negligible effort.    
 
 ### `BlockGenerator`
-### `BlockPreparator`
+Block generation, pre-existing as a standalone facility but only in the context of PoW, is now generalized by a proper `io.iohk.ethereum.consensus.blocks.BlockGenerator` interface. Each `Consensus` implementation is expected to provide their own `BlockGenerator`. Since the idea of `ommers` is only present in a PoW setting, we generalize it accordingly in a type-safe way.
+
 ### `Ledger`
+
+`io.iohk.ethereum.ledger.Ledger` now fundamentally depends on `Consensus` for a lot of its functionality. As an example, the implementation of `importBlock` properly delegates to `Consensus` for the relevant block validation "_before execution_", leading to a validation-free `Ledger`.  
+
+### `BlockPreparator`
+Continuing the effort to separate concerns between `Consensus` and `Ledger`, and tackling some pre-existing technical debt, we extracted a substantial chunk of `Ledger`-provided behavior into `io.iohk.ethereum.ledger.BlockPreparator`. It is a helper class to which we now just delegate in several places inside `Ledger`, in order to avoid a more massive refactoring.
+
 
 ## Testing
 
