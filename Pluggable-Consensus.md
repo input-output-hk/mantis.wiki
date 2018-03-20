@@ -195,10 +195,32 @@ Continuing the effort to separate concerns between `Consensus` and `Ledger`, and
 without inflicting extra refactoring burden. 
 
 
-
 ## Testing
 Mantis comes with substantial number of unit tests: currently more than a thousand. A huge amount of time was spent in order to have the tests a) *compile* and b) *run successfully*, under the re-design of several parts and the introduction of others.
 
 For the most part, we could adapt the setup of test suites to the new APIs and in the process we had to introduce new, tests-specific APIs. For example, `Consensus` is accompanied by its testing counterpart, a `TestConsensus` interface, which provides ways to override specific behavioral parts either used inside or provided by `Consensus`. Whenever we need to instantiate an adhoc version of the latter in a test suite, we specifically designate the `Consensus` type to be that of `TestConsensus`. In order for this scheme to work, we expect that all implementations of `Consensus` also implement its testing counterpart.
 
 Similar reasons lead to the introduction of `TestBlockGenerator`.
+
+## PoW-bound functionality
+Ethereum defines functionality that is bound to PoW, such as the `eth_submithashrate` JSON RPC call. In order to accommodate such use-cases, we provide the following facility (currently an extension method):
+
+```scala
+/**
+  * There are APIs that expect that the standard Ethash consensus
+  * is running and so depend on either its configuration or general
+  * PoW semantics. This is a method that can handle such cases via
+  * a respective if/then/else construct:
+  * 
+  * If we run under `EthashConsensus`:
+  *    then the `_then` function is called,
+  *    else the `_else` value is computed.
+  */
+def ifEthash[A](_then: EthashConsensus => A)(_else: => A): A =
+  consensus match {
+    case ethash: EthashConsensus => _then(ethash)
+    case _ => _else
+  }
+```
+
+Providing an exhaustive list and respective handling of such functionality is out of scope of the current effort. Nevertheless, we took care of obvious cases that came up during refactoring.
