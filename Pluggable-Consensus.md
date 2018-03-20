@@ -26,6 +26,7 @@ In the following we briefly mention non-goals, goals and obstacles, and further 
 * Existing technical debt.
 * Enormous test suite (!)
 * Unfamiliarity with the codebase.
+* Work in parallel with other developments, leading to merge conflicts  and re-refactoring.
 
 
 
@@ -33,7 +34,7 @@ In the following we briefly mention non-goals, goals and obstacles, and further 
 
 ## Demo0
 
-We did an initial feasibility analysis and implementation (code-named `demo0` internally), in order to understand what it would take in the first approximation. At this stage, there was no pre-existing concept of Consensus, so we had to introduce it by following Einstein's mantra: "Make it as simple as possible but no simpler". This is evident by just looking at the API surface of Consensus back then:
+We did an initial feasibility analysis and implementation (code-named `demo0` internally), in order to understand what it would take in the first approximation. At this stage, there was no pre-existing concept of *consensus*, so we had to introduce it by following Einstein's mantra: "Make it as simple as possible but no simpler". This is evident by just looking at the API surface of Consensus back then:
 
 ```scala
 trait Consensus {
@@ -63,16 +64,48 @@ where a `BlockHeaderValidator` normally resides. The following figure gives an i
 
 The next implementation (code-named `demo1` internally) fully integrated an alternative consensus protocol, namely Raft. Our approach was again economical but at the same time, as far as feature completeness is concerned, close to real-world. In the end, we demonstrated a three-node private testnet progressing by using Raft as the "regulator" of block acceptance into the blockchain. 
 
-There was no Consensus API introduction during this round. That was intentional, as our goal was to have a running system with an alternative, real-world, consensus protocol implementation. 
+There was no additional Consensus API introduction during this round. That was intentional, as our goal was to have a running system with an alternative, real-world, consensus protocol implementation. 
 
 # Current Design
 
 ## View from 3Km (or 10K feet)
 There are a few basic principles we followed regarding the current design.
 
-1. Keep the existing cake pattern, which is responsible for the initialization of the several Mantis components and their configuration.
-2. Move validation under `Consensus`. In particular we did not investigate whether to keep some form of validation outside `Consensus`. This was partly because the `Validators` API shown above was mainly used in testing (so there was no particular reason to spend more cycles thinking about its potential uses in the pre-existing architecture) and partly because validation does make sense in the context of `Consensus`. Also, simplicity of a first approximation comes to mind.
-3. Elevate `Consensus` to a major business-level entity and have `Ledger` depend on it.
-4. Clearly decouple block generation from any other component and now make it solely belong to `Consensus`.
-5. Decouple facilities related to block preparation and generation from `Ledger`, and promote them to standalone components. This is how `BlockPreparator` emerged, used by a `BlockGenerator` and, as a consequence, `Consensus`.
-4. Avoid introducing dependency cycles. Code paths inside `Consensus` lead to code paths inside `Ledger`. Fortunately, those code paths could be diverted outside `Ledger`. This is actually related to the previous point, and one more reason to introduce the `BlockPreparator`.
+* Keep the existing cake pattern, which is responsible for the initialization of the several Mantis components and their configuration. This decision is about being pragmatic. We decided that re-architecting how the several Mantis components are wired together was out of scope.
+
+* Move validation under `Consensus`. In particular we did not investigate whether to keep some form of validation outside `Consensus`. This was partly because the `Validators` API shown above was mainly used in testing (so there was no particular reason to spend more cycles thinking about its potential uses in the pre-existing architecture) and partly because validation does make sense in the context of `Consensus`. Also, simplicity of a first approximation comes to mind.
+
+* Elevate `Consensus` to a major business-level entity and have `Ledger` depend on it.
+
+* Clearly decouple block generation from any other component and now make it solely belong to `Consensus`.
+
+* Decouple facilities related to block preparation and generation from `Ledger`, and promote them to standalone components. This is how `BlockPreparator` emerged, used by a `BlockGenerator` and, as a consequence, `Consensus`.
+
+* Avoid introducing dependency cycles. Code paths inside `Consensus` would lead to code paths inside `Ledger`, which under the aforementioned decision to have `Ledger` depend on `Consensus` would create a cycle. We diverted those code paths outside `Ledger`. This is actually related to the previous point, and one more reason to introduce the `BlockPreparator`.
+
+* Look forward to a more modularized Mantis code-base. The above avoidance of dependency cycles is highly relevant.
+
+* Provide facilities that embrace the full set of the current Mantis test suites. In particular, several key interfaces are specialized, so as to provide API that the tests require. This is done in a disciplined way, balancing among the following:
+  * Making the tests work.
+  * Have the tests embrace the new design, wherever this is possible.
+  * Still keep a reasonable API that does not look ad-hoc.
+
+## Details
+
+### `ConsensusConfig`
+### `Consensus`
+
+Now that Ethash is out of the way as the sole implementation inside Mantis, the instantiation of pluggable `Consensus` is done based on configuration. There is a new key in 
+
+#### `TestConsensus`
+
+### `Validators`
+
+### `BlockGenerator`
+#### `TestBlockGenerator`
+
+### `BlockPreparator`
+
+## `Ledger`
+
+## `TestSetup`
