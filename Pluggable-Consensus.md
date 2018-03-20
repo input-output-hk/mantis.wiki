@@ -90,9 +90,7 @@ There are a few basic principles we followed regarding the current design.
   * Have the tests embrace the new design, wherever this is possible.
   * Still keep a reasonable API that does not look ad-hoc.
 
-## Details
-
-### Organization
+## Organization
 
 The consensus-related contributions reside under package `io.iohk.ethereum.consensus`. We currently have two consensus implementations:
 
@@ -121,11 +119,11 @@ trait EthashValidators extends Validators {
 }
 ```
 
-### Configuration
+## Configuration
 
 We have introduced the `mantis.consensus` key in `application.conf` for generic, consensus-related configuration. This is mainly populated with members of `mantis.mining` that had a more general applicability to other consensus implementations as well. The Ethash-specific configuration is now under `mantis.ethash` (effectively renaming `mantis.mining` to it) and the Raft-specific configuration is now under `mantis.atomix-raft`.
 
-### Initialization
+## Initialization
 
 Now that Ethash is out of the way as the sole implementation inside Mantis, the instantiation of pluggable `Consensus` is done based on configuration. The value of the configuration key `mantis.consensus.protocol` indicates which `Consensus` we want Mantis to run under. Currently, there are two possible values:
 
@@ -164,20 +162,20 @@ object Mantis {
 }
 ```
 
-
-### `ConsensusConfig`
+## APIs
 ### `Consensus`
+The fundamental API is provided by `io.iohk.ethereum.consensus.Consensus`. Apart from the initialization and shutdown sequence, block preparation, generation and validation are its main concerns, all delegated to respective services. For consensus protocols that adhere to the idea of _mining_, we expect that they provide and manage the life cycle of _miners_ and related entities.
 
+Although mining is a characteristic of Proof of Work, for reasons of loose analogy and laziness we have kept the same terminology for Raft, but of course the intention is to interpret it more freely. Mining per se does not exist in traditional distributed systems consensus protocols.
 
-#### `TestConsensus`
+We can think of the whole process of moving the blockchain forward as that of an "assembly line" of transaction generation and collection, block generation and validation, and subsequent acceptance of the next block in the blockchain. Providing a full separation of responsibilities based on the aforementioned principle was out of the scope of the current effort. Yet, the introduction of `Consensus` in its current form and the architectural changes in Mantis that came as a consequence, is an initial step in separating concerns. 
 
 ### `Validators`
-
 ### `BlockGenerator`
-#### `TestBlockGenerator`
-
 ### `BlockPreparator`
+### `Ledger`
 
-## `Ledger`
+## Testing
 
-## `TestSetup`
+### `TestConsensus`
+### `TestBlockGenerator`
