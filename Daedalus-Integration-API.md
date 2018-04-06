@@ -1,6 +1,6 @@
 # This page documents the new API calls added for Daedalus integration
 
-## `daedalus_changePassphrase`
+## daedalus_changePassphrase
 
 Changes the passphrase used to unlock an account/wallet
 
