@@ -1,10 +1,11 @@
 To setup geth and mantis private network:
 
-Create a file named custom.json  with blockchain definition:
+Create a file named chain.json  with blockchain definition:
 ```
 {
   "id": "custom",
   "name": "Morden Testnet",
+  "network": 1,
   "genesis": {
     "nonce": "0x0000000000000042",
     "timestamp": "0x00",
@@ -106,6 +107,20 @@ Run geth 3.4 with
 ```
 ./geth --chain-config="[PATH_TO_CUSTOM_JSON]" --cache=1024 --maxpeers 1 --rpc --rpcapi eth,web3,personal,admin --datadir geth_data_dir --rpcport 8545 --port 30309 --nodiscover --identity "TestnetMainNode" --networkid 1
 ```
+
+In new version of `geth` classic (5.1) there are some problems with picking `bootstrap` nodes from custom
+configuration. To deal with that problem geth needs to be open in console mode:
+
+```
+./geth --chain-config="[PATH_TO_CUSTOM_JSON]" --cache=1024 --maxpeers 1 --rpc --rpcapi eth,web3,personal,admin --datadir geth_data_dir --rpcport 8545 --port 30309 --nodiscover --identity "TestnetMainNode" --networkid 1 **console**
+```
+
+then here exists possibility to add peer manually via console, like:
+
+`admin.addPeer(<peer endode address>)`
+
+
+
 Add file with custom mantis configuration `private-genesis.json` :
 
 ```
