@@ -171,7 +171,7 @@ Command arguments should follow simple typing rules:
 
 ### Non-interactive mode
 
-Mallet can also be used in a non-interactive mode where commands or provided as command line options (useful for scripting), for example:
+Mallet can also be used in a non-interactive mode where commands are provided as command line options (useful for scripting), for example:
 
 ```
 $ bin/mallet "http://localhost:8546" -a 0x28681158aa66d7b5643be454e38fc116635682ea -p 53cr3t -c "sendTransaction(to = 0x1bec9343feaac447c46bce9db95d93128d56727d, gas = 100000, gasPrice = 1, value = 42000)"
