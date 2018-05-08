@@ -163,7 +163,7 @@ Command arguments should follow simple typing rules:
 | Type | Description | Examples|
 |------|-------------|---------|
 | `Addr20` | Valid Ethereum address; `0x`-prefixed sequence of hex bytes; between 1 and 20 bytes; if less than 20 - left-padded with zeroes |  `0x1bec9343feaac447c46bce9db95d93128d56727d`, `0x1` |
-| `Hash32` | `0x`-prefixed sequence of hex bytes; exactly 32 bytes | `0xf3a4053c33522f3e98a1181b397a642ca87df9553cb0c84c41157b142bbbf40b` |
+| `Hash32` | `0x`-prefixed sequence of hex bytes; exactly 32 bytes | ```0xf3a4053c33522f3e98a1181b397a642ca87df9553cb0c84c41157b142bbbf40b``` |
 | `Number` | A decimal or hexadecimal integer | `123456789`, `-1`, `0xdeadbeef` |
 | `CharSeq` | A quoted string | `"this is a short sentence"`, `""` |
 | `Bytes` | Sequence of bytes of any length; numbers and string can also be interpreted as bytes | `0xcafebabe`, `0x` (empty sequence), `123`, `"hello world"` | 
