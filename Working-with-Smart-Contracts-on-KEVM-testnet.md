@@ -15,8 +15,8 @@ refer to: https://solidity.readthedocs.io/en/v0.4.24/ for more information about
 
 2. Next, we ned to compile the Smart Contract to Ethereum bytecode. To do so, you can either:
 
-    a) use the [Remix IDE](https://remix.ethereum.org)
-    b) compile directly with Solidity:
+    - use the [Remix IDE](https://remix.ethereum.org)
+    - compile directly with Solidity:
         `solc --bin --abi example.sol`
 
 3. We now need a testnet account that we'll use to deploy the Smart Contract.
