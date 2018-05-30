@@ -11,7 +11,7 @@ contract Example {
 }
 ```
 
-refer to: https://solidity.readthedocs.io/en/v0.4.24/ for more information about how to write Smart Contracts with Solidity.
+refer to: [Solidity documentation](https://solidity.readthedocs.io/en/v0.4.24/) for more information on how to write Smart Contracts with Solidity.
 
 2. Next, we ned to compile the Smart Contract to Ethereum bytecode. To do so, you can either:
 
