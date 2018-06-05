@@ -34,7 +34,7 @@ Obtain and unzip Mantis [distribution package](https://github.com/input-output-h
 bin/mallet https://kevm-testnet.iohkdev.io:8546/
 ```
 
-where the above URL points to the deployment the [KEVM Testnet](https://testnet.iohkdev.io/goguen/).
+where the above URL points to the deployment of the [KEVM Testnet](https://testnet.iohkdev.io/goguen/).
 
 ## Usage
 
