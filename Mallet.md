@@ -28,13 +28,13 @@ Additionally, Mallet introduces a few dependencies for it's UI:
 
 ## Installation/Running
 
-Obtain and unzip Mantis distribution package (`TODO: link`). From the unarchived directory run:
+Obtain and unzip Mantis [distribution package](https://github.com/input-output-hk/mantis/releases/download/iele_testnet_v0.1/mantis_iele-testnet_v0.1.zip). From the unarchived directory run:
 
 ```
-bin/mallet https://address:port
+bin/mallet https://kevm-testnet.iohkdev.io:8546/
 ```
 
-`TODO: add addresses/port of the actual deployments`
+where the above URL points to the deployment the [KEVM Testnet](https://testnet.iohkdev.io/goguen/).
 
 ## Usage
 
