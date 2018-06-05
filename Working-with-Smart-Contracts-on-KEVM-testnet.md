@@ -38,4 +38,53 @@ refer to: [Solidity documentation](https://solidity.readthedocs.io/en/v0.4.24/) 
     You can use transaction hash returned by Mallet to check it's status in [Testnet Block Explorer](https://testnet.iohkdev.io/goguen/explorer/). The "Contract Address" field will contain the address of newly created contract.
 
 # Interacting with Smart Contract
-TODO
+In this guide we will use the web3 Javascript library to interact with our Smart Contract.
+- First, install the lib: `npm install -g web3`
+- Then, run the console: `node`.
+
+Next we need to create a web3 object that will connect to the testnet:
+```
+const Web3 = require('web3');
+const web3 = new Web3("https://kevm-testnet.iohkdev.io:8546/");
+```
+
+Now we need our contract's ABI. If you used `solc` to compile your contract, it will be the second part of the output, the json array.
+You can find it in Remix IDE as well ("Details" button).
+The ABI of example contract from previous section is: `[{"constant":true,"inputs":[],"name":"num","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":false,"inputs":[{"name":"_num","type":"uint256"}],"name":"setNum","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"}]`.
+
+Once we have the ABI and the contract address (from previous section) we can create a web3 contract object for it:
+```
+const contract = new web3.eth.Contract(<abi_json_array>, "<contract_address>") 
+```
+
+Now we can get the value of "num" field with a call:
+```
+> contract.methods.num().call(function(err, res) { console.log(res); })
+Promise{ <pending> }
+> 1
+```
+we can see that value "1" has been returned.
+
+
+If we want to modify the value of num, we need to send a transaction using Mallet. For this we need to encode the function call first:
+```
+> contract.methods.setNum(123).encodeABI()
+'0xcd16ecbf000000000000000000000000000000000000000000000000000000000000007b'
+```
+
+the return value is what we should put in the data field of transaction:
+
+```
+sendTransaction(gas=10000000,gasPrice=5000000000,value=0,data=0xcd16ecbf000000000000000000000000000000000000000000000000000000000000007b,to=<contract_address>)
+```
+
+if we now read the "num" value again, we should see the updated value:
+```
+> contract.methods.num().call(function(err, res) { console.log(res); }) 
+Promise { <pending> } 
+> 123
+```
+
+note, it may take a while for your transactions to be included in the blockchain (and update the value).
+The best way to check if it has already been mined is using `getReceipt(<tx_hash>)` command in Mallet (tx_hash is the return value you get from sending a transaction).
+
